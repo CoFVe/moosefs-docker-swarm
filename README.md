@@ -10,7 +10,7 @@ Docker-based deployment for a MooseFS 4 cluster, with multi-platform container i
 
 This repository is a **scale-neutral template**, not a lock to the author's hardware:
 
-- the standalone Compose file is a four-chunkserver example and can be reduced or expanded by adding/removing services and host volumes
+- the standalone Compose file is a three-chunkserver example and can be reduced or expanded by adding/removing services and host volumes
 - the Swarm scripts accept space-separated `METALOGGER_SERVICES`, `CHUNKSERVER_SERVICES`, and matching `CHUNKSERVER_NODES` lists
 - `SFTP_TARGETS` accepts any number of SSH/SFTP targets
 - metadata backup entries can be added as `BACKUP1_*`, `BACKUP2_*`, and `BACKUP3_*`

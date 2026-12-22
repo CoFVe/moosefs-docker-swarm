@@ -29,7 +29,7 @@ docker run -d --name mfsmaster --hostname mfsmaster \
   gerardogve/moosefs-master:2.1
 ```
 
-For a full cluster (master + CGI + metalogger + 4 chunkservers + client) use the [docker-compose.yml](https://github.com/CoFVe/moosefs-docker-swarm/blob/main/docker-compose.yml) or `./install.sh` from the repository.
+For the repository example cluster (master + CGI + metalogger + 3 chunkservers + client) use the [docker-compose.yml](https://github.com/CoFVe/moosefs-docker-swarm/blob/main/docker-compose.yml) or `./install.sh` from the repository.
 
 ## Ports
 

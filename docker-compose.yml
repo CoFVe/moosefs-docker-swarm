@@ -84,21 +84,6 @@ services:
       - ./data/cs3/meta:/var/lib/mfs
     depends_on:
       - mfsmaster
-  mfschunkserver4:
-    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-chunkserver:${IMAGE_TAG:-2.1}
-    build: ./chunkserver
-    container_name: "mfschunkserver4"
-    environment:
-      - LABELS=B
-    networks:
-      moosefsnet:
-        ipv4_address: "172.20.0.14"
-    volumes:
-      - ./data/cs4/hdd0:/mnt/hdd0
-      - ./data/cs4/meta:/var/lib/mfs
-    depends_on:
-      - mfsmaster
-
   mfsclient:
     build: ./moosefs-client
     container_name: "mfsclient"
@@ -118,7 +103,6 @@ services:
       - mfschunkserver1
       - mfschunkserver2
       - mfschunkserver3
-      - mfschunkserver4
 
 networks:
   moosefsnet:

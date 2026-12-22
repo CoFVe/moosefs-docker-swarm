@@ -13,7 +13,7 @@ BACKUP_DIR="${BACKUP_DIR:-${ROOT_DIR}/backups}"
 MASTER_META_DIR="${MASTER_META_DIR:-${ROOT_DIR}/data/master/meta}"
 DEFAULT_TAG="${DEFAULT_TAG:-2.1}"
 
-CHUNKSERVERS=(mfschunkserver1 mfschunkserver2 mfschunkserver3 mfschunkserver4)
+CHUNKSERVERS=(mfschunkserver1 mfschunkserver2 mfschunkserver3)
 CS_WAIT="${CS_WAIT:-12}"
 MASTER_WAIT="${MASTER_WAIT:-120}"
 
@@ -46,7 +46,7 @@ is_running() {
 
 create_data_dirs() {
   mkdir -p "${ROOT_DIR}/data/master/meta" "${ROOT_DIR}/data/metalogger/meta"
-  for i in 1 2 3 4; do
+  for i in 1 2 3; do
     mkdir -p "${ROOT_DIR}/data/cs${i}/hdd0" "${ROOT_DIR}/data/cs${i}/meta"
   done
   set_data_permissions
