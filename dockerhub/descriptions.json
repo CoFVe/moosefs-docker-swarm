@@ -1,0 +1,25 @@
+{
+  "namespace": "gerardogve",
+  "image_tag": "2.1",
+  "also_tagged": ["latest"],
+  "moosefs_version": "4.59.2-1",
+  "platforms": ["linux/amd64", "linux/arm64"],
+  "repositories": {
+    "moosefs-master": {
+      "short_description": "MooseFS 4.59.2 master metadata server, multi-arch (amd64/arm64)",
+      "readme": "master/README.md"
+    },
+    "moosefs-cgi": {
+      "short_description": "MooseFS 4.59.2 web GUI (mfsgui) and CLI, multi-arch (amd64/arm64)",
+      "readme": "cgi/README.md"
+    },
+    "moosefs-chunkserver": {
+      "short_description": "MooseFS 4.59.2 chunkserver, multi-arch (amd64/arm64)",
+      "readme": "chunkserver/README.md"
+    },
+    "moosefs-metalogger": {
+      "short_description": "MooseFS 4.59.2 metalogger (metadata backup server), multi-arch (amd64/arm64)",
+      "readme": "metalogger/README.md"
+    }
+  }
+}

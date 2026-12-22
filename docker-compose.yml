@@ -1,23 +1,24 @@
-version: '3'
 services:
   mfsmaster:
-    build: ./moosefs-master
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-master:${IMAGE_TAG:-2.1}
+    build: ./master
     container_name: "mfsmaster"
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.2"
     volumes:
-            - ./data/master/meta:/var/lib/mfs
+      - ./data/master/meta:/var/lib/mfs
     hostname: mfsmaster
     environment:
-      - MFS_ENV=TEST 
-      # In the TEST environment, if metadata.mfs file or other metadata files
-      # like metdata.mfs.back and changelog.0.mfs are missing, the script will
-      # create an EMPTY metadata file!
-      # When MFS_ENV=PROD metdata.mfs file will not be created!
+      - MFS_ENV=TEST
+      # In the TEST environment, if metadata.mfs or other metadata files
+      # (metadata.mfs.back, changelog.0.mfs) are missing, the script will
+      # create an EMPTY metadata file.
+      # With MFS_ENV=PROD an empty metadata file is NOT created.
 
   mfscgi:
-    build: ./moosefs-cgi
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-cgi:${IMAGE_TAG:-2.1}
+    build: ./cgi
     container_name: "mfscgi"
     networks:
       moosefsnet:
@@ -28,7 +29,8 @@ services:
       - mfsmaster
 
   mfsmetalogger:
-    build: ./moosefs-metalogger
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-metalogger:${IMAGE_TAG:-2.1}
+    build: ./metalogger
     container_name: "mfsmetalogger"
     networks:
       moosefsnet:
@@ -37,75 +39,63 @@ services:
       - ./data/metalogger/meta:/var/lib/mfs
     environment:
       - MFS_ENV=TEST
-      # In the TEST environment, if metadata.mfs file or other metadata files
-      # like metdata.mfs.back and changelog.0.mfs are missing, the script will
-      # create an EMPTY metadata file!
-      # When MFS_ENV=PROD metdata.mfs file will not be created!
     depends_on:
       - mfsmaster
 
   mfschunkserver1:
-    build: ./moosefs-chunkserver
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-chunkserver:${IMAGE_TAG:-2.1}
+    build: ./chunkserver
     container_name: "mfschunkserver1"
     environment:
       - LABELS=M
-      #- SIZE=100
-    links:
-      - mfsmaster
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.11"
     volumes:
-            - ./data/cs1/hdd0:/mnt/hdd0
-            - ./data/cs1/meta:/var/lib/mfs
+      - ./data/cs1/hdd0:/mnt/hdd0
+      - ./data/cs1/meta:/var/lib/mfs
     depends_on:
       - mfsmaster
   mfschunkserver2:
-    build: ./moosefs-chunkserver
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-chunkserver:${IMAGE_TAG:-2.1}
+    build: ./chunkserver
     container_name: "mfschunkserver2"
     environment:
       - LABELS=M,B
-      #- SIZE=100
-    links:
-      - mfsmaster
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.12"
     volumes:
-            - ./data/cs2/hdd0:/mnt/hdd0
-            - ./data/cs2/meta:/var/lib/mfs
+      - ./data/cs2/hdd0:/mnt/hdd0
+      - ./data/cs2/meta:/var/lib/mfs
     depends_on:
       - mfsmaster
   mfschunkserver3:
-    build: ./moosefs-chunkserver
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-chunkserver:${IMAGE_TAG:-2.1}
+    build: ./chunkserver
     container_name: "mfschunkserver3"
     environment:
       - LABELS=M,B
-      #- SIZE=100
-    links:
-      - mfsmaster
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.13"
     volumes:
-            - ./data/cs3/hdd0:/mnt/hdd0
-            - ./data/cs3/meta:/var/lib/mfs
+      - ./data/cs3/hdd0:/mnt/hdd0
+      - ./data/cs3/meta:/var/lib/mfs
     depends_on:
       - mfsmaster
   mfschunkserver4:
-    build: ./moosefs-chunkserver
+    image: ${DOCKERHUB_NAMESPACE:-gerardogve}/moosefs-chunkserver:${IMAGE_TAG:-2.1}
+    build: ./chunkserver
     container_name: "mfschunkserver4"
     environment:
       - LABELS=B
-      #- SIZE=100
-    links:
-      - mfsmaster
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.14"
     volumes:
-            - ./data/cs4/hdd0:/mnt/hdd0
-            - ./data/cs4/meta:/var/lib/mfs
+      - ./data/cs4/hdd0:/mnt/hdd0
+      - ./data/cs4/meta:/var/lib/mfs
     depends_on:
       - mfsmaster
 
@@ -120,8 +110,6 @@ services:
       - apparmor:unconfined
     stdin_open: true
     tty: true
-    links:
-      - mfsmaster
     networks:
       moosefsnet:
         ipv4_address: "172.20.0.100"
@@ -136,5 +124,5 @@ networks:
   moosefsnet:
     driver: bridge
     ipam:
-     config:
-       - subnet: 172.20.0.0/16
+      config:
+        - subnet: 172.20.0.0/16
